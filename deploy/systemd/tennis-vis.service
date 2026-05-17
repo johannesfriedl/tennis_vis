@@ -1,0 +1,25 @@
+[Unit]
+Description=Tennis Vis Platzbuchung (FastAPI)
+Documentation=file:/opt/tennis-vis/deploy/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tennis-vis
+Group=tennis-vis
+WorkingDirectory=/opt/tennis-vis
+EnvironmentFile=/etc/tennis-vis/config.env
+ExecStart=/bin/bash -c 'exec /opt/tennis-vis/.venv/bin/uvicorn app.main:app --host "$TENNIS_VIS_HOST" --port "$TENNIS_VIS_PORT"'
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/tennis-vis/data
+ProtectKernelTunables=true
+ProtectControlGroups=true
+
+[Install]
+WantedBy=multi-user.target

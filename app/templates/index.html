@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar-scheduler@6.1.20/index.css">
+</head>
+<body>
+  <header class="app-header" style="--header-height: {{ header_height_rem }}rem">
+    <div class="app-header-actions">
+      <button type="button" id="help-btn" class="btn btn-header">Hilfe</button>
+      <button type="button" id="feedback-btn" class="btn btn-header">Feedback</button>
+    </div>
+    <p class="app-header-title">{{ title }}</p>
+    <img src="{{ header_logo }}" alt="TC Peiting" class="app-header-logo">
+  </header>
+
+  <main class="app-layout">
+    <section class="calendar-panel" aria-label="Kalender">
+        <div id="calendar"></div>
+    </section>
+
+    <aside class="news-panel" aria-label="Vereinsnews">
+      <div id="club-news-wrap" class="club-news-wrap">
+        <div id="club-news-scaler" class="club-news-scaler">
+          <iframe
+            id="club-news-frame"
+            class="club-news-frame"
+            src="/api/club-news/page"
+            title="TC Peiting – Aktuelles"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="booking-dialog" class="booking-dialog">
+    <form id="booking-form">
+      <h2 id="booking-dialog-title">Buchung</h2>
+      <label class="form-field">
+        <span>Name</span>
+        <input type="text" id="booking-title" name="title" required maxlength="200" autocomplete="name">
+      </label>
+      <label class="form-field">
+        <span>Kategorie</span>
+        <select id="booking-category" name="category_id" required></select>
+      </label>
+      <p id="booking-court-label" class="booking-meta" hidden></p>
+      <div class="form-row-time">
+        <label class="form-field">
+          <span>Von</span>
+          <input type="time" id="booking-start-time" required>
+        </label>
+        <label class="form-field">
+          <span>Dauer</span>
+          <select id="booking-duration" required></select>
+        </label>
+      </div>
+      <p id="booking-time-summary" class="booking-meta"></p>
+      <div class="form-field" id="recurrence-field">
+        <span>Wiederholung</span>
+        <div class="recurrence-row">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="booking-recurrence-weekly">
+            Wöchentlich
+          </label>
+          <label class="form-field form-field-inline" id="recurrence-end-field" hidden>
+            <span>Serie bis</span>
+            <input type="date" id="booking-recurrence-end">
+          </label>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button type="submit" class="btn btn-primary">Speichern</button>
+        <button type="button" id="booking-delete" class="btn btn-danger" hidden>Löschen</button>
+        <button type="button" id="booking-cancel" class="btn btn-secondary">Abbrechen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="help-dialog" class="booking-dialog help-dialog">
+    <div class="dialog-panel">
+      <h2>Hilfe</h2>
+      <div id="help-content" class="help-content"></div>
+      <div class="dialog-actions">
+        <button type="button" id="help-close" class="btn btn-secondary">Schließen</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="booking-dialog confirm-dialog">
+    <div class="dialog-panel">
+      <h2 id="confirm-dialog-title">Bestätigen</h2>
+      <p id="confirm-dialog-message" class="confirm-dialog-message"></p>
+      <div id="confirm-dialog-actions" class="dialog-actions dialog-actions-stack"></div>
+    </div>
+  </dialog>
+
+  <dialog id="feedback-dialog" class="booking-dialog feedback-dialog">
+    <form id="feedback-form">
+      <h2>Feedback</h2>
+      <p class="booking-meta">Ihre Nachricht wird gespeichert und vom Verein ausgewertet.</p>
+      <label class="form-field">
+        <span>Name (optional)</span>
+        <input type="text" id="feedback-name" name="name" maxlength="120" autocomplete="name">
+      </label>
+      <label class="form-field">
+        <span>Nachricht</span>
+        <textarea id="feedback-message" name="message" rows="5" required maxlength="2000" placeholder="Anmerkung, Problem oder Verbesserungsvorschlag …"></textarea>
+      </label>
+      <p id="feedback-status" class="booking-meta" hidden></p>
+      <div class="dialog-actions">
+        <button type="submit" class="btn btn-primary">Absenden</button>
+        <button type="button" id="feedback-cancel" class="btn btn-secondary">Abbrechen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    window.APP_CONFIG = {
+      dayStart: "{{ day_start }}",
+      dayEnd: "{{ day_end }}",
+      slotDuration: "{{ slot_duration }}",
+      dayStartHour: {{ day_start_hour }},
+      dayEndHour: {{ day_end_hour }},
+      slotMinutes: {{ slot_minutes }},
+      clubNewsEmbedScale: {{ club_news_embed_scale }},
+      clubNewsSiteWidth: {{ club_news_site_width }},
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar-scheduler@6.1.20/index.global.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.20/locales/de.global.min.js"></script>
+  <script src="/static/app-dialogs.js"></script>
+  <script src="/static/calendar.js"></script>
+  <script src="/static/help-feedback.js"></script>
+  <script src="/static/club-news.js"></script>
+</body>
+</html>

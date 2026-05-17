@@ -1,0 +1,449 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-border: #d8dee4;
+  --color-text: #1a2332;
+  --color-muted: #5c6b7a;
+  --color-accent: #1b6b3a;
+  --color-header: #d4d8e0;
+  --color-header-date: #31367a;
+  --font-header-date: "Open Sans", system-ui, sans-serif;
+  --header-height: 5rem;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  flex-shrink: 0;
+  height: var(--header-height);
+  padding: 0.5rem 1.5rem;
+  background: var(--color-header);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.app-header-actions {
+  display: flex;
+  gap: 0.5rem;
+  z-index: 2;
+  margin-right: auto;
+}
+
+.btn-header {
+  font-size: 0.9rem;
+  padding: 0.45rem 0.85rem;
+  min-height: 2.25rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.btn-sm {
+  font-size: 0.85rem;
+  padding: 0.35rem 0.65rem;
+  min-height: 2rem;
+}
+
+.app-header-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  margin: 0;
+  padding: 0 0.5rem;
+  color: var(--color-header-date);
+  font-family: var(--font-header-date);
+  font-size: clamp(1.8rem, 3.5vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-align: center;
+  pointer-events: none;
+}
+
+.app-header-logo {
+  display: block;
+  max-height: calc(var(--header-height) - 1rem);
+  max-width: min(240px, 35vw);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.app-layout {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.calendar-panel {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+#calendar .fc .btn-undo.fc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.4em;
+  padding: 0.4em 0.55em;
+  line-height: 1;
+}
+
+#calendar .fc .btn-undo.fc-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-undo-icon {
+  width: 1.15em;
+  height: 1.15em;
+  display: block;
+}
+
+#calendar {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border-radius: 8px;
+  padding: 0.15rem 0.25rem 0.25rem;
+}
+
+#calendar .fc-header-toolbar {
+  margin-bottom: 0.35rem;
+  align-items: center;
+}
+
+#calendar .fc-toolbar-chunk .fc-button-group + .fc-button-group {
+  margin-left: 0.5rem;
+}
+
+#calendar .fc-header-toolbar .fc-toolbar-chunk:nth-child(2) {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+#calendar .fc-toolbar-title {
+  color: var(--color-header-date);
+  font-family: var(--font-header-date);
+  font-size: clamp(1.15rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-align: center;
+}
+
+#calendar .fc {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+}
+
+.calendar-error {
+  padding: 2rem;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.news-panel {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-border);
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.club-news-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.club-news-scaler {
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.club-news-frame {
+  display: block;
+  margin: 0 auto;
+  border: none;
+  pointer-events: none;
+  background: #fff;
+  transform-origin: top center;
+}
+
+/* Buchungs-Dialog */
+.booking-dialog {
+  border: none;
+  border-radius: 12px;
+  padding: 0;
+  width: min(440px, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+  margin: auto;
+  inset: 0;
+}
+
+.booking-dialog::backdrop {
+  background: rgba(26, 35, 50, 0.5);
+}
+
+#booking-form {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+#booking-dialog-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-field span {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.form-field input,
+.form-field select {
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  width: 100%;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.form-row-time {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.booking-meta {
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  margin: -0.25rem 0 0;
+}
+
+#booking-time-summary {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.btn {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.6rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  min-height: 2.75rem;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.btn-danger {
+  background: #c62828;
+  color: #fff;
+  margin-right: auto;
+}
+
+.recurrence-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+}
+
+.checkbox-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.form-field-inline {
+  flex: 1;
+  min-width: 10rem;
+}
+
+#calendar .fc-event-custom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  line-height: 1.2;
+  padding: 0.1rem 0.15rem;
+  overflow: hidden;
+}
+
+#calendar .fc-event-time {
+  font-weight: 600;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+#calendar .fc-event-detail {
+  font-size: 0.8em;
+  opacity: 0.95;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.confirm-dialog {
+  width: min(480px, calc(100vw - 2rem));
+}
+
+.confirm-dialog-message {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.dialog-actions-stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.dialog-actions-stack .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.dialog-panel {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.dialog-panel h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.help-dialog {
+  width: min(560px, calc(100vw - 2rem));
+}
+
+#feedback-form {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+#feedback-form h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.help-content {
+  max-height: 55vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.help-section h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+  color: var(--color-header-date);
+}
+
+.help-section p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.feedback-dialog textarea {
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  width: 100%;
+  resize: vertical;
+  min-height: 7rem;
+}
+
+.feedback-dialog textarea:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
